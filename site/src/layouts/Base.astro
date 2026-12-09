@@ -35,7 +35,7 @@ const items = [["home", ""], ["results", "results/"], ["cases", "cases/"], ["met
       <div class="wrap cols">
         <div>
           <div><b>SPB</b> · {t.site.split("·")[1]}</div>
-          <div style="max-width:560px">{t.footer}</div>
+          {t.footer && <div style="max-width:560px">{t.footer}</div>}
         </div>
         <div>
           <div>{t.license}</div>

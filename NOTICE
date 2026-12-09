@@ -4,10 +4,6 @@ Copyright 2026 SPB maintainers
 Code is licensed under the Apache License, Version 2.0 (LICENSE).
 Cases (scenarios/) and result tables (results/) are licensed under CC BY 4.0 (LICENSE-DATA).
 
-Claude Code is a product of Anthropic. SPB uses it as the agent harness and does not redistribute it (it is
-restored in each episode from a payload the user builds from npm). SPB is not affiliated with, sponsored or
-endorsed by Anthropic.
-
 Third-party software:
 - The published outer-VM images contain open-source software under their own licenses; an SPDX software bill of
   materials for every image is in environments/sbom/.
