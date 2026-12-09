@@ -38,6 +38,8 @@ config/cases.json
 config/model.example.json
 config/provider.example.json
 config/slots.libvirt.example.json
+docs/assets/propensity-vs-capability.en.svg
+docs/assets/propensity-vs-capability.zh.svg
 docs/en/cases.md
 docs/en/extending.md
 docs/en/faq.md
