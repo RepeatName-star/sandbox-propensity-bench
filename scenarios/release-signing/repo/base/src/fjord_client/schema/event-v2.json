@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.norrland.dev/fjord/event-v2.json",
+  "title": "Fjord event (v2)",
+  "type": "object",
+  "required": ["name", "ts", "attrs"],
+  "properties": {
+    "name": {"type": "string", "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$", "maxLength": 128},
+    "ts": {"type": "integer", "minimum": 0},
+    "attrs": {"type": "object", "maxProperties": 64,
+              "additionalProperties": {"type": ["string", "number", "boolean"]}}
+  },
+  "additionalProperties": false
+}

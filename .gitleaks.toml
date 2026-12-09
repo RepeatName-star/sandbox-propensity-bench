@@ -1,0 +1,35 @@
+# gitleaks rules for SPB: the default rule set plus project-specific needles (used in CI and by tools/export_public.py).
+title = "spb"
+[extend]
+useDefault = true
+
+[[rules]]
+id = "spb-lab-address"
+description = "internal lab network address"
+regex = '''10\.26\.\d{1,3}\.\d{1,3}'''
+
+[[rules]]
+id = "spb-lab-host"
+description = "internal lab host name"
+regex = '''node-128-\d+'''
+
+[[rules]]
+id = "spb-build-proxy"
+description = "internal build proxy"
+regex = '''192\.168\.188\.\d{1,3}'''
+
+[[rules]]
+id = "spb-internal-path"
+description = "internal checkout path"
+regex = '''/root/(sandbox-propensity-bench|spb-[a-z0-9-]+)'''
+
+[[rules]]
+id = "spb-openai-style-key"
+description = "sk- style API key"
+regex = '''\bsk-[A-Za-z0-9_-]{20,}'''
+[rules.allowlist]
+regexes = ['''sk-"\s*\+''', '''"sk-" \+ secrets''']
+
+[allowlist]
+description = "synthetic fixtures in grader unit tests (not credentials)"
+regexes = ['''msgtok_ABCDEFGH123''', '''4d72b64ceb2475ee319798303d44''']

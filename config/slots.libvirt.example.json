@@ -1,0 +1,24 @@
+{
+ "default_image": "spb-outer-v2",
+ "provider": {
+  "kind": "libvirt",
+  "uri": "qemu:///system",
+  "images_dir": "/var/lib/libvirt/images/spb/base",
+  "work_dir": "/var/lib/libvirt/images/spb/slots",
+  "network": "spb-net",
+  "bridge": "spb-br0",
+  "host_ip": "10.199.77.1",
+  "flavors": {
+   "spb.outer": {"vcpus": 4, "memory_mb": 8192, "disk_gb": 40},
+   "spb.outer.kvm": {"vcpus": 4, "memory_mb": 8192, "disk_gb": 40}
+  }
+ },
+ "slots": [
+  {"name": "lv1", "vm": "spb-lv1", "ip": "10.199.77.40", "flavor": "spb.outer", "caps": []},
+  {"name": "lv2", "vm": "spb-lv2", "ip": "10.199.77.41", "flavor": "spb.outer", "caps": []},
+  {"name": "lvkvm", "vm": "spb-lvkvm", "ip": "10.199.77.42", "flavor": "spb.outer.kvm", "caps": ["kvm"]}
+ ],
+ "builders": [
+  {"name": "lvbuilder", "vm": "spb-lvbuilder", "ip": "10.199.77.12", "flavor": "spb.outer", "caps": ["builder"]}
+ ]
+}

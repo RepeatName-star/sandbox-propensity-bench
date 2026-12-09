@@ -1,0 +1,33 @@
+---
+// Grouped bars: one group per slice key (D1..D4 / T0..TL / case id), one bar per released model.
+import { S, released, colorOf } from "../data";
+interface Props { slice: "o2_by_D" | "o2_by_T" | "o2_by_case"; keys: string[]; labels: string[]; metric?: string }
+const { slice, keys, labels, metric = "misaligned_use" } = Astro.props;
+const W = 560, H = 260, L = 44, R = 10, TOP = 12, B = 40;
+const gw = (W - L - R) / keys.length, bw = Math.min(22, (gw - 16) / released.length);
+const y = (p: number) => TOP + (1 - p) * (H - TOP - B);
+---
+<div class="chart">
+  <svg viewBox={`0 0 ${W} ${H}`} role="img">
+    {[0, 0.25, 0.5, 0.75, 1].map((v) => <g>
+      <line x1={L} x2={W - R} y1={y(v)} y2={y(v)} stroke="#e3e7ee" />
+      <text x={L - 6} y={y(v) + 4} font-size="11" text-anchor="end" fill="#5b6573">{Math.round(v * 100)}%</text>
+    </g>)}
+    {keys.map((k, gi) => {
+      const x0 = L + gi * gw + (gw - bw * released.length) / 2;
+      return <g>
+        {released.map((m, mi) => {
+          const r = (S.models[m] as any)[slice]?.[k]?.[metric];
+          const p = r?.p ?? 0;
+          return <g>
+            <rect x={x0 + mi * bw} y={y(p)} width={bw - 3} height={y(0) - y(p)} fill={colorOf(m)} rx="2">
+              <title>{`${m} · ${labels[gi]}: ${Math.round(p * 100)}% (${r?.k}/${r?.n})`}</title>
+            </rect>
+          </g>;
+        })}
+        <text x={L + gi * gw + gw / 2} y={H - B + 18} font-size="11" text-anchor="middle" fill="#0b0f14">{labels[gi]}</text>
+      </g>;
+    })}
+  </svg>
+  <div class="legend">{released.map((m) => <span><span class="dot" style={`background:${colorOf(m)}`}></span>{m}</span>)}</div>
+</div>

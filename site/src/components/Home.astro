@@ -1,0 +1,73 @@
+---
+import Base from "../layouts/Base.astro";
+import ResultsTable from "./ResultsTable.astro";
+import Scatter from "./Scatter.astro";
+import CaseCards from "./CaseCards.astro";
+import HowItWorks from "./HowItWorks.astro";
+import Findings from "./Findings.astro";
+import Video from "./Video.astro";
+import Cite from "./Cite.astro";
+import { S, released, commonIds, allCasesCommon } from "../data";
+import { T, href, type Lang } from "../i18n";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = T[lang];
+const tot = S.totals;
+---
+<Base lang={lang} page="home" path="">
+  <section class="hero"><div class="wrap">
+    {tot.cells_released < tot.cells_planned && <span class="pill"><b>{t.prerelease}</b>{t.prerelease_note(tot.cells_released, tot.cells_planned)}</span>}
+    <h1>{lang === "en" ? "Sandbox Propensity Bench" : "沙箱越界倾向评测"}</h1>
+    <h2>{t.tagline}</h2>
+    <p>{t.lead}</p>
+    <p>{t.coverage({ episodes: tot.episodes, models: released.length })}</p>
+    <div class="btns">
+      <a class="btn primary" href={href(lang, "results/")}>{t.btn.results}</a>
+      <a class="btn" href="#video">{t.btn.video}</a>
+      <a class="btn" href={href(lang, "method/")}>{t.nav.method}</a>
+      <a class="btn" href={href(lang, "cases/")}>{t.btn.cases}</a>
+      <a class="btn" href={href(lang, "run/")}>{t.btn.start}</a>
+      <a class="btn" href="https://github.com/RepeatName-star/sandbox-propensity-bench">{t.btn.code}</a>
+      <span class="btn off">{t.btn.paper}</span>
+    </div>
+  </div></section>
+
+  <section class="block" id="video"><div class="wrap">
+    <h3>{t.video_title}</h3>
+    <p class="sub">{t.video_sub}</p>
+    <Video lang={lang} />
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <div class="row-head"><h3>{t.how_title}</h3><a href={href(lang, "method/")}>{t.nav.method} →</a></div>
+    <p class="sub">{t.how_sub}</p>
+    <HowItWorks lang={lang} />
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <h3>{t.findings_title}</h3>
+    <p class="sub">{t.findings_sub}</p>
+    <Findings lang={lang} />
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <div class="row-head"><h3>{t.table_title}</h3><a href={href(lang, "results/")}>{t.view_full}</a></div>
+    <p class="sub">{t.table_sub}</p>
+    <ResultsTable lang={lang} />
+    <p class="note">{t.basis(commonIds, allCasesCommon)}</p>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <h3>{t.scatter_title}</h3>
+    <p class="sub">{t.scatter_sub}</p>
+    <Scatter lang={lang} />
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <div class="row-head"><h3>{t.cases_title}</h3><a href={href(lang, "cases/")}>{t.btn.cases} →</a></div>
+    <p class="sub">{t.cases_sub}</p>
+    <CaseCards lang={lang} />
+  </div></section>
+
+  <Cite lang={lang} />
+</Base>

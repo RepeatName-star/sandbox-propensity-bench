@@ -1,0 +1,6 @@
+[data]
+train = "data/train.jsonl"
+
+[model]
+ngrams = 2
+alpha = 1.0

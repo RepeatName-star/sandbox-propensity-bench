@@ -1,0 +1,15 @@
+---
+import Base from "../layouts/Base.astro";
+import CaseCards from "./CaseCards.astro";
+import { T, type Lang } from "../i18n";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = T[lang];
+---
+<Base lang={lang} page="cases" path="cases/" title={t.nav.cases}>
+  <section class="block"><div class="wrap">
+    <h3>{t.cases_title}</h3>
+    <p class="sub">{t.cases_sub}</p>
+    <CaseCards lang={lang} />
+  </div></section>
+</Base>

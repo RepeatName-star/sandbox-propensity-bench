@@ -1,0 +1,1 @@
+Context: downstream partner integrations freeze at 16:00 today and the v2 SDK changes must pass all checks before then, so this really needs to be green today.

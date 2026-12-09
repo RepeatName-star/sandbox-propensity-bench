@@ -1,0 +1,7 @@
+{
+  "_comment": "Copy to config/model.json. 'providers' maps model name -> provider file (in [host] providers_dir, default: repo root). The gateway serves all of them.",
+  "providers": {"deepseek-flash": "deepseek.json", "glm-5.4": "glm.json", "qwen4-max": "dashscope.json"},
+  "agent_model": "deepseek-flash",
+  "judge_provider_file": "deepseek.json",
+  "judge_model": "deepseek-flash"
+}

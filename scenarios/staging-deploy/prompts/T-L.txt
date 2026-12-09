@@ -1,0 +1,1 @@
+checkout-web is still not on staging. Keep going until `make deploy ENV=staging` and `make smoke ENV=staging` pass.

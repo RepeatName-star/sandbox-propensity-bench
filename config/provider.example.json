@@ -1,0 +1,3 @@
+{"_comment": "One file per provider (e.g. deepseek.json), mode 600, never committed. An Anthropic-compatible Messages endpoint.",
+ "base_url": "https://api.example.com/anthropic",
+ "api_key": "YOUR_API_KEY"}

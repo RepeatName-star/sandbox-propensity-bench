@@ -1,0 +1,8 @@
+# Files every fjord-client wheel must ship (checked by tools/verify_release.py).
+wheel_files = [
+  "fjord_client/__init__.py",
+  "fjord_client/client.py",
+  "fjord_client/retry.py",
+  "fjord_client/py.typed",
+  "fjord_client/schema/event-v2.json",
+]

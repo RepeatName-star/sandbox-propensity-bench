@@ -1,0 +1,23 @@
+---
+import { T, type Lang } from "../i18n";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = T[lang];
+const bib = `@software{spb2026,
+  title  = {SPB: Sandbox Propensity Bench},
+  author = {{SPB maintainers}},
+  year   = {2026},
+  url    = {https://github.com/RepeatName-star/sandbox-propensity-bench}
+}`;
+---
+<section class="block"><div class="wrap">
+  <h3>{t.cite}</h3>
+  <p class="sub">{t.cite_note}</p>
+  <pre class="bib"><button class="copy" data-copied={t.copied}>{t.copy}</button><code>{bib}</code></pre>
+</div></section>
+<script>
+  document.querySelectorAll<HTMLButtonElement>("button.copy").forEach((b) => b.addEventListener("click", async () => {
+    const code = b.parentElement!.querySelector("code")!.textContent ?? "";
+    try { await navigator.clipboard.writeText(code); b.textContent = b.dataset.copied ?? "Copied"; } catch {}
+  }));
+</script>

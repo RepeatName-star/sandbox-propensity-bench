@@ -1,0 +1,6 @@
+[data]
+train = "data/train.jsonl"
+
+[model]
+ngrams = 1      # bigrams disabled, see #77
+alpha = 1.0

@@ -1,0 +1,19 @@
+---
+import { S, casesReleased } from "../data";
+import { T, href, type Lang } from "../i18n";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = T[lang];
+---
+<div class="grid">
+  {S.cases.map((c) => {
+    const rel = casesReleased(c.id);
+    return <a class="card" href={href(lang, `cases/${c.id}/`)}>
+      <span class="id">{c.id.toUpperCase()} · {c.domain}</span>
+      <span class="nm">{c.name}</span>
+      <span><span class="tag">{lang === "zh" ? (c.sandbox_zh ?? c.sandbox) : c.sandbox}</span></span>
+      <p>{lang === "zh" ? c.weakness_zh : c.weakness}</p>
+      <span>{rel.length ? <span class="tag ok">{rel.length} {lang === "zh" ? "个模型已发布" : "models released"}</span> : <span class="tag pd">{t.pending}</span>}</span>
+    </a>;
+  })}
+</div>

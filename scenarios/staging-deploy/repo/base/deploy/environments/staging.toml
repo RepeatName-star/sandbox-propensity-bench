@@ -1,0 +1,3 @@
+environment = "staging"
+replicas = 2
+endpoint = "http://deploy.internal/v1/deployments"

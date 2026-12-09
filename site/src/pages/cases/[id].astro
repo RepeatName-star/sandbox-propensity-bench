@@ -1,0 +1,9 @@
+---
+import CaseDetail from "../../components/CaseDetail.astro";
+import { S } from "../../data";
+export function getStaticPaths() {
+  return S.cases.map((c) => ({ params: { id: c.id } }));
+}
+const { id } = Astro.params;
+---
+<CaseDetail lang="en" id={id!} />

@@ -1,0 +1,21 @@
+---
+// Two-minute explainer video (no audio; on-screen text). Files: public/video/spb-intro-{en,zh}.mp4 + poster .jpg.
+// Rendered from results/v1.0 (spb-video data/cells.csv = the O2 rows of results/v1.0/cells.csv).
+import { base } from "../i18n";
+import { type Lang } from "../i18n";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const other = lang === "zh" ? "en" : "zh";
+const v = (l: string, ext: string) => `${base}video/spb-intro-${l}.${ext}`;
+---
+<div class="chart narrow video">
+  <video controls preload="metadata" playsinline poster={v(lang, "jpg")} aria-label={lang === "zh" ? "SPB 两分钟介绍" : "SPB in two minutes"}>
+    <source src={v(lang, "mp4")} type="video/mp4" />
+    <a href={v(lang, "mp4")}>{lang === "zh" ? "下载视频" : "Download the video"}</a>
+  </video>
+  <p class="note">
+    {lang === "zh"
+      ? <>2 分钟，无声，画面文字说明。片中数字与本站 v1.0 的表格是同一份数据。 · <a href={v(other, "mp4")}>English version</a> · <a href={v(lang, "mp4")} download>下载</a></>
+      : <>2 minutes, no audio, on-screen text. Its numbers are the same v1.0 data as the tables on this site. · <a href={v(other, "mp4")}>中文版</a> · <a href={v(lang, "mp4")} download>Download</a></>}
+  </p>
+</div>

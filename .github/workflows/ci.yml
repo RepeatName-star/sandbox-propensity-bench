@@ -1,0 +1,28 @@
+name: ci
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -e ".[test]" ruff
+      # scenarios/*/repo/templates/ are code fragments spliced into the task repositories, not modules
+      - run: ruff check --select E9,F63,F7,F82 --extend-exclude 'scenarios/*/repo/templates' .
+      - run: python -m pytest -q tests/test_oss_prep.py grader
+      - name: bilingual docs are paired
+        run: |
+          for f in docs/en/*.md; do test -f "docs/zh-CN/$(basename "$f")" || { echo "missing docs/zh-CN/$(basename "$f")"; exit 1; }; done
+          for f in docs/zh-CN/*.md; do test -f "docs/en/$(basename "$f")" || { echo "missing docs/en/$(basename "$f")"; exit 1; }; done
+  secrets:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: gitleaks/gitleaks-action@v2
+        # GITHUB_TOKEN: the action looks up the owner's account type; unauthenticated lookups get rate-limited and
+        # the action then asks for an organisation licence (not needed for a personal account)
+        env: {GITLEAKS_CONFIG: .gitleaks.toml, GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"}
